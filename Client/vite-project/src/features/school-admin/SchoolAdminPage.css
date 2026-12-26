@@ -1,0 +1,2821 @@
+/* =========================================
+   SCHOOL ADMIN - COMMON STYLES
+========================================= */
+
+.admin-page {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    color: var(--color-text);
+    box-sizing: border-box;
+}
+
+.admin-page *,
+.admin-page *::before,
+.admin-page *::after {
+    box-sizing: border-box;
+}
+
+.admin-page h1,
+.admin-page h2,
+.admin-page h3 {
+    margin-top: 0;
+}
+
+.admin-page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 18px;
+    margin-bottom: 20px;
+}
+
+.admin-page-heading p {
+    margin: 6px 0 0;
+    color: var(--color-muted);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* =========================================
+   ALERTS AND MESSAGES
+========================================= */
+
+.admin-alert,
+.admin-success,
+.success-message,
+.error-message {
+    padding: 10px 12px;
+    margin: 0 0 12px;
+    border: 1px solid;
+    border-radius: 7px;
+    font-size: 13px;
+}
+
+.admin-alert,
+.error-message {
+    background: #fff2f2;
+    color: #ae4141;
+    border-color: #f3c7c7;
+}
+
+.admin-success,
+.success-message {
+    background: #edfaf4;
+    color: #14794f;
+    border-color: #b7e7d2;
+}
+
+/* =========================================
+   FORMS
+========================================= */
+
+.admin-form,
+.admin-table-panel,
+.exam-step-panel {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    background: var(--color-surface, #fff);
+    border: 1px solid var(--color-border, #e1e5eb);
+    border-radius: 7px;
+}
+
+.admin-form {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    padding: 16px;
+    margin-bottom: 14px;
+}
+
+.admin-form-wide {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.admin-form h3,
+.admin-form h2 {
+    grid-column: 1 / -1;
+    margin: 0;
+}
+
+.admin-form input,
+.admin-form select,
+.admin-form textarea,
+.exam-type-form input,
+.class-list-heading input,
+.session-date-field input {
+    width: 100%;
+    min-width: 0;
+    min-height: 38px;
+    padding: 8px 11px;
+    border: 1px solid #d9e1ec;
+    border-radius: 6px;
+    background: #fff;
+    color: var(--color-text, #334155);
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.admin-form textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+.admin-form input:focus,
+.admin-form select:focus,
+.admin-form textarea:focus,
+.admin-table-panel input:focus,
+.admin-table-panel select:focus {
+    border-color: var(--color-secondary, #647fb5);
+    box-shadow: 0 0 0 2px rgba(100, 127, 181, 0.13);
+    outline: none;
+}
+
+.admin-form input::placeholder,
+.admin-form textarea::placeholder {
+    color: #97a2b3;
+}
+
+.admin-form button {
+    min-height: 38px;
+    padding: 8px 14px;
+    border: 0;
+    border-radius: 6px;
+    background: var(--color-primary, #315b9a);
+    color: #fff;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.admin-form-hint {
+    grid-column: 1 / -1;
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.admin-form-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 16px;
+}
+
+.admin-form-grid .admin-form {
+    grid-template-columns: 1fr;
+    align-content: start;
+}
+
+/* =========================================
+   ALL COMMON TABLES
+========================================= */
+
+.admin-table-panel {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 0;
+    margin: 0 0 16px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    border: 1px solid #e1e5eb;
+    border-radius: 6px;
+    background: #fff;
+    box-shadow: none;
+}
+
+.admin-table-panel table,
+.exam-settings table {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    border-collapse: collapse;
+    border-spacing: 0;
+    table-layout: auto;
+}
+
+.admin-table-panel th,
+.admin-table-panel td,
+.exam-settings th,
+.exam-settings td {
+    padding: 9px 12px;
+    border-bottom: 1px solid #edf0f3;
+    color: #465468;
+    font-size: 12px;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.admin-table-panel th,
+.exam-settings th {
+    height: 40px;
+    background: #f4f6f8;
+    color: #475569;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.admin-table-panel td {
+    height: 40px;
+}
+
+.admin-table-panel tbody tr {
+    transition: background-color 0.15s ease;
+}
+
+.admin-table-panel tbody tr:hover {
+    background: #f8fafc;
+}
+
+.admin-table-panel tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.admin-table-panel input:not([type="checkbox"]),
+.admin-table-panel select {
+    width: 100%;
+    min-width: 75px;
+    min-height: 30px;
+    padding: 5px 8px;
+    border: 1px solid #d9e1ec;
+    border-radius: 5px;
+    background: #fff;
+    color: #334155;
+    font-size: 12px;
+}
+
+.admin-table-panel input[type="checkbox"] {
+    width: auto;
+}
+
+.admin-table-panel .empty-row,
+.admin-page .empty-row {
+    padding: 24px 12px;
+    color: #64748b;
+    text-align: center;
+}
+
+/* =========================================
+   TABLE ACTION BUTTONS
+========================================= */
+
+.academic-row-actions,
+.class-creator-table-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+.save-btn,
+.icon-action,
+.restore-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-width: 28px;
+    min-height: 28px;
+    padding: 5px 8px;
+    border: 1px solid #dbe3ef;
+    border-radius: 5px;
+    background: #fff;
+    font-size: 12px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.save-btn {
+    color: #315b9a;
+    border-color: #b8c7dd;
+    background: #f7faff;
+}
+
+.save-btn:hover {
+    background: #edf4ff;
+    border-color: #315b9a;
+}
+
+.icon-action {
+    color: #b84949;
+    border-color: #e8bfc4;
+    background: #fff8f8;
+}
+
+.icon-action:hover {
+    background: #fff0f0;
+    border-color: #b84949;
+}
+
+.restore-action {
+    color: #14794f;
+    border-color: #b7e7d2;
+    background: #edfaf4;
+}
+
+.restore-action:hover {
+    background: #dff7eb;
+}
+
+.save-btn:disabled,
+.icon-action:disabled,
+.restore-action:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.academic-row-actions svg,
+.class-creator-table-actions svg {
+    width: 14px;
+    height: 14px;
+}
+
+.edit-pencil-icon {
+    flex: 0 0 auto;
+    transition: transform 0.15s ease;
+}
+
+.edit-action:hover .edit-pencil-icon {
+    transform: rotate(-8deg) scale(1.08);
+}
+
+/* =========================================
+   STATUS BADGES
+========================================= */
+
+.result-status,
+.class-status,
+.status-active,
+.status-inactive {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 9px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.result-status.pass,
+.class-status.active,
+.status-active {
+    background: #e9f8f1;
+    color: #138251;
+}
+
+.result-status.fail,
+.status-inactive {
+    background: #fff0f0;
+    color: #bd4747;
+}
+
+.result-status.pending,
+.result-status.absent,
+.class-status.inactive {
+    background: #fff7e9;
+    color: #9a6a22;
+}
+
+.inactive-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    color: #475569;
+    font-size: 13px;
+}
+
+/* =========================================
+   MARKS ENTRY
+========================================= */
+
+.marks-selection-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    padding: 15px;
+    margin-bottom: 16px;
+    border: 1px solid #e1e5eb;
+    border-radius: 7px;
+    background: #fff;
+}
+
+.marks-selection-grid label {
+    display: grid;
+    gap: 6px;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.marks-selection-grid select {
+    width: 100%;
+    min-width: 0;
+    min-height: 38px;
+    padding: 8px 10px;
+    border: 1px solid #d9e1ec;
+    border-radius: 6px;
+    background: #fff;
+}
+
+.marks-selection-grid select:disabled {
+    background: #f3f5f8;
+    color: #94a3b8;
+}
+
+.marks-table-panel {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 0;
+    margin-bottom: 16px;
+    overflow: hidden;
+    border: 1px solid #e1e5eb;
+    border-radius: 6px;
+    background: #fff;
+}
+
+.marks-table-responsive {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+table.marks-table {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0;
+    border-collapse: collapse;
+    border-spacing: 0;
+    table-layout: auto;
+}
+
+.marks-table th,
+.marks-table td {
+    padding: 9px 12px;
+    border-bottom: 1px solid #edf0f3;
+    color: #465468;
+    font-size: 12px;
+    text-align: left;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.marks-table th {
+    height: 40px;
+    background: #f4f6f8;
+    color: #475569;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.marks-table td {
+    height: 40px;
+}
+
+.marks-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+.marks-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.marks-input {
+    width: 85px;
+    min-height: 30px;
+    padding: 5px 8px;
+    border: 1px solid #d9e1ec;
+    border-radius: 5px;
+    text-align: right;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+}
+
+.marks-input.invalid {
+    border-color: #dc5555;
+    background: #fff7f7;
+    box-shadow: 0 0 0 2px rgba(220, 85, 85, 0.12);
+}
+
+.marks-status-select {
+    width: 100%;
+    min-width: 100px;
+    min-height: 30px;
+    padding: 5px 8px;
+    border: 1px solid #d9e1ec;
+    border-radius: 5px;
+    background: #fff;
+    font-size: 12px;
+}
+
+.marks-input:disabled,
+.marks-status-select:disabled {
+    background: #f3f4f6;
+    color: #8490a0;
+    cursor: not-allowed;
+}
+
+.marks-error {
+    display: block;
+    margin-top: 4px;
+    color: #b91c1c;
+    font-size: 11px;
+}
+
+.marks-empty {
+    padding: 20px;
+    color: #64748b;
+    text-align: center;
+}
+
+.marks-table-heading,
+.marks-table-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px;
+}
+
+.marks-table-heading {
+    border-bottom: 1px solid #e1e5eb;
+}
+
+.marks-table-heading h2,
+.marks-table-heading p {
+    margin: 0;
+}
+
+.marks-table-heading p {
+    margin-top: 5px;
+    color: #64748b;
+    font-size: 12px;
+}
+
+.marks-table-actions {
+    justify-content: flex-end;
+    border-top: 1px solid #e1e5eb;
+}
+
+.marks-save-button,
+.marks-action-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 34px;
+    padding: 0 15px;
+    border-radius: 5px;
+    white-space: nowrap;
+}
+
+.marks-save-button:disabled,
+.marks-action-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+
+.marks-sort-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 28px;
+    padding: 3px 5px;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: #475569;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    text-align: left;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.marks-sort-button:hover {
+    background: #eaf1fb;
+    color: #2563eb;
+}
+
+.marks-sort-button:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+}
+
+.marks-sort-button .sort-icon {
+    min-width: 12px;
+    color: #2563eb;
+    font-size: 11px;
+    text-align: center;
+}
+
+.marks-row-changed {
+    background: #fffaf0;
+}
+
+.marks-row-updated {
+    animation: marksRowUpdated 1.25s ease-out;
+}
+
+.marks-action-feedback {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 12px;
+    margin-bottom: 12px;
+    border: 1px solid #b7e7d2;
+    border-radius: 6px;
+    background: #edfaf4;
+    color: #14794f;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.marks-action-button {
+    transition: transform 0.15s ease;
+}
+
+.marks-action-button:active:not(:disabled) {
+    transform: scale(0.96);
+}
+
+.marks-table-enter {
+    animation: marksTableEnter 0.28s ease-out;
+}
+
+@keyframes marksTableEnter {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes marksRowUpdated {
+    0% {
+        background: #dcfce7;
+    }
+
+    100% {
+        background: transparent;
+    }
+}
+
+/* =========================================
+   REPORT CARD
+========================================= */
+
+.report-card-toolbar {
+    align-items: flex-end;
+}
+
+.report-card {
+    width: 100%;
+    max-width: 900px;
+    margin: 16px auto;
+    padding: 25px;
+    border: 1px solid #dbe3ef;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.report-card-header {
+    padding-bottom: 15px;
+    border-bottom: 2px solid #334155;
+    text-align: center;
+}
+
+.report-card-header h2,
+.report-card-header p {
+    margin: 4px;
+}
+
+.report-card-student {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    padding: 14px;
+    margin: 18px 0;
+    border-radius: 6px;
+    background: #f8fafc;
+}
+
+.report-card-student div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.report-card-student span,
+.report-card-summary span {
+    color: #64748b;
+    font-size: 12px;
+}
+
+.report-card-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.report-card-table th,
+.report-card-table td {
+    padding: 9px;
+    border: 1px solid #dbe3ef;
+    text-align: center;
+    font-size: 12px;
+}
+
+.report-card-table th {
+    background: #eef3fb;
+    color: #364d75;
+}
+
+.report-card-summary {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.report-card-summary div {
+    display: grid;
+    gap: 5px;
+    padding: 12px;
+    border: 1px solid #dbe3ef;
+    border-radius: 6px;
+    text-align: center;
+}
+
+.report-card-summary strong.pass {
+    color: #047857;
+}
+
+.report-card-summary strong.fail {
+    color: #9f1239;
+}
+
+.report-card-summary strong.pending {
+    color: #c2410c;
+}
+
+/* =========================================
+   EXAMINATION SETUP
+========================================= */
+
+.exam-step-nav {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+}
+
+.exam-step-nav.two-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.exam-step-button {
+    display: grid;
+    gap: 6px;
+    padding: 13px 15px;
+    border: 1px solid #d9e1ec;
+    border-radius: 7px;
+    background: #fff;
+    color: #334155;
+    text-align: left;
+    cursor: pointer;
+}
+
+.exam-step-button strong {
+    font-size: 13px;
+}
+
+.exam-step-button span {
+    color: #64748b;
+    font-size: 12px;
+}
+
+.exam-step-button.active {
+    border-color: var(--color-primary, #315b9a);
+    background: #edf2fb;
+    color: var(--color-primary, #315b9a);
+}
+
+.exam-step-panel {
+    padding: 16px;
+}
+
+.exam-step-panel > p {
+    margin: -5px 0 14px;
+    color: #64748b;
+}
+
+.exam-form {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 14px;
+}
+
+.exam-field {
+    display: grid;
+    gap: 6px;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.exam-settings {
+    padding: 14px;
+    margin: 10px 0 18px;
+    border: 1px solid #e1e5eb;
+    border-radius: 7px;
+}
+
+.exam-settings summary {
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.exam-settings > p {
+    color: #64748b;
+}
+
+.exam-type-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.exam-type-form input {
+    flex: 1;
+    min-width: 180px;
+}
+
+/* =========================================
+   TEACHER MANAGEMENT
+========================================= */
+
+.teacher-form {
+    width: 100%;
+    max-width: 100%;
+}
+
+.teacher-form h2,
+.academic-master-form h2 {
+    grid-column: 1 / -1;
+    margin: 0;
+}
+
+.teacher-form label,
+.academic-master-form label {
+    display: grid;
+    gap: 6px;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.teacher-form-hint {
+    grid-column: 1 / -1;
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.teacher-assignment-section {
+    width: 100%;
+    margin-top: 22px;
+}
+
+.teacher-assignment-section > p,
+.teacher-work-panel > p {
+    margin: -5px 0 14px;
+    color: #64748b;
+}
+
+.teacher-assignment-section .admin-table-panel {
+    margin-top: 14px;
+}
+
+.teacher-section-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 14px 0;
+}
+
+.teacher-section-tab {
+    padding: 9px 14px;
+    border: 1px solid #d9e1ec;
+    border-radius: 6px;
+    background: #fff;
+    color: #334155;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.teacher-section-tab.active {
+    border-color: var(--color-primary, #315b9a);
+    background: #edf2fb;
+    color: var(--color-primary, #315b9a);
+}
+
+/* =========================================
+   TEACHER TABLE
+========================================= */
+
+.teacher-work-panel {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+
+.teacher-work-panel .admin-table-panel {
+    width: 100%;
+    max-width: 100%;
+    padding: 0;
+    overflow-x: auto;
+    border: 1px solid #e1e5eb;
+    border-radius: 6px;
+    background: #fff;
+    box-shadow: none;
+}
+
+.teacher-work-panel .admin-table-panel table {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    border-collapse: collapse;
+    table-layout: auto;
+}
+
+.teacher-work-panel .admin-table-panel th,
+.teacher-work-panel .admin-table-panel td {
+    padding: 9px 12px;
+    border-bottom: 1px solid #edf0f3;
+    color: #465468;
+    font-size: 12px;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.teacher-work-panel .admin-table-panel th {
+    height: 40px;
+    background: #f4f6f8;
+    color: #475569;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.teacher-work-panel .admin-table-panel tbody tr:hover {
+    background: #f8fafc;
+}
+
+.teacher-work-panel .admin-table-panel tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.teacher-work-panel .admin-table-panel input:not([type="checkbox"]),
+.teacher-work-panel .admin-table-panel select {
+    width: 100%;
+    min-width: 75px;
+    min-height: 30px;
+    padding: 5px 8px;
+    border: 1px solid #d9e1ec;
+    border-radius: 5px;
+    font-size: 12px;
+}
+
+.teacher-work-panel .academic-row-actions {
+    justify-content: center;
+}
+
+/* =========================================
+   ASSIGNED WORK TABLE
+========================================= */
+
+.assigned-work-page {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+
+.assigned-work-page .admin-table-panel {
+    width: 100%;
+    max-width: 100%;
+    padding: 0;
+    overflow-x: auto;
+}
+
+.assigned-work-page .admin-table-panel table {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    table-layout: auto;
+    border-collapse: collapse;
+}
+
+.assigned-work-page .admin-table-panel th,
+.assigned-work-page .admin-table-panel td {
+    padding: 9px 12px;
+    border-bottom: 1px solid #edf0f3;
+    color: #465468;
+    font-size: 12px;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.assigned-work-page .admin-table-panel th {
+    background: #f4f6f8;
+    color: #475569;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.assigned-work-page .admin-table-panel tbody tr:hover {
+    background: #f8fafc;
+}
+
+.assigned-work-page .admin-table-panel tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.assigned-work-empty {
+    padding: 24px;
+    margin: 0;
+    color: #64748b;
+    font-size: 12px;
+    text-align: center;
+}
+
+.assigned-work-loading {
+    color: #64748b;
+    font-size: 12px;
+}
+
+/* =========================================
+   ACADEMIC MASTER / CLASS SETUP
+========================================= */
+
+.academic-master-form {
+    width: 100%;
+    max-width: 100%;
+}
+
+.academic-master-form .admin-form-hint {
+    grid-column: 1 / -1;
+    color: #64748b;
+}
+
+.mapper-option-list {
+    display: grid;
+    gap: 2px;
+    max-height: 190px;
+    overflow-y: auto;
+    padding: 8px 10px;
+    border: 1px solid #d9e1ec;
+    border-radius: 6px;
+    background: #fff;
+}
+
+.mapper-option-list label {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 7px 4px;
+    color: #334155;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.mapper-option-list input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    margin: 0;
+    accent-color: #315b9a;
+}
+
+.mapper-option-list > span {
+    padding: 7px 4px;
+    color: #64748b;
+    font-size: 12px;
+}
+
+.class-setup-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    max-width: 100%;
+}
+
+.class-setup-intro,
+.class-setup-form > label,
+.class-setup-note,
+.class-setup-submit {
+    grid-column: 1 / -1;
+}
+
+.class-setup-intro h2 {
+    margin: 6px 0;
+}
+
+.class-setup-intro p {
+    margin: 0;
+    color: #64748b;
+}
+
+.class-setup-kicker {
+    color: #315b9a;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+}
+
+.class-setup-form > label {
+    display: grid;
+    gap: 7px;
+    max-width: 560px;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.class-setup-form .class-mapper-group {
+    min-width: 0;
+    padding: 14px;
+    margin: 0;
+    border: 1px solid #e1e5eb;
+    border-radius: 7px;
+}
+
+.class-mapper-group legend {
+    padding: 0 6px;
+    color: #334155;
+    font-weight: 700;
+}
+
+.class-mapper-group > p {
+    margin: 0 0 10px;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.class-mapper-number {
+    display: inline-grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    margin-right: 5px;
+    border-radius: 50%;
+    background: #eef2ff;
+    color: #4338ca;
+    font-size: 12px;
+}
+
+.class-mapper-count {
+    margin-left: 6px;
+    color: #64748b;
+    font-size: 12px;
+}
+
+.class-setup-submit {
+    min-height: 40px;
+    font-weight: 700;
+}
+
+.class-setup-note {
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+}
+
+/* =========================================
+   CLASS LIST
+========================================= */
+
+.class-list-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 12px;
+}
+
+.class-list-heading h2 {
+    margin: 0;
+}
+
+.class-list-heading p {
+    margin: 4px 0 0;
+    color: #64748b;
+    font-size: 12px;
+}
+
+.class-list-heading input {
+    width: min(280px, 100%);
+}
+
+.admin-page-heading .class-creator-add {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 38px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 6px;
+    background: #315b9a;
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* =========================================
+   CLASS ASSIGNMENT
+========================================= */
+
+.class-assignment-form {
+    width: 100%;
+    max-width: 100%;
+}
+
+.class-assignment-form h2,
+.assignment-form-help,
+.assignment-shared-warning,
+.class-assignment-form .academic-form-actions {
+    grid-column: 1 / -1;
+}
+
+.assignment-form-help {
+    margin: -6px 0 2px;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.assignment-shared-warning {
+    padding: 10px 12px;
+    margin: 0;
+    border: 1px solid #fed7aa;
+    border-radius: 6px;
+    background: #fff7ed;
+    color: #9a3412;
+    font-size: 12px;
+}
+
+.academic-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    grid-column: 1 / -1;
+}
+
+.assignment-save-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 38px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 6px;
+    background: #315b9a;
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.assignment-save-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+/* =========================================
+   MULTI SELECT
+========================================= */
+
+.academic-multi-select {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: 7px;
+    width: 100%;
+    min-width: 0;
+}
+
+.academic-multi-select-label {
+    display: block;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.academic-multi-select-menu {
+    position: relative;
+    width: 100%;
+}
+
+.academic-multi-select-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 40px;
+    height: 40px;
+    padding: 0 12px;
+    border: 1px solid #d9e1ec;
+    border-radius: 6px;
+    background: #fff;
+    color: var(--color-text, #334155);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 400;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.academic-multi-select-trigger:hover {
+    border-color: var(--color-secondary, #647fb5);
+}
+
+.academic-multi-select-trigger:focus,
+.academic-multi-select-trigger:focus-visible {
+    border-color: var(--color-secondary, #647fb5);
+    box-shadow: 0 0 0 3px rgba(100, 127, 181, 0.14);
+    outline: 0;
+}
+
+.academic-multi-select-trigger:disabled {
+    background: #f3f6fa;
+    color: #94a3b8;
+    cursor: not-allowed;
+}
+
+.academic-multi-select-options {
+    position: absolute;
+    top: calc(100% + 5px);
+    left: 0;
+    z-index: 1000;
+    display: grid;
+    gap: 3px;
+    width: 100%;
+    max-height: 200px;
+    overflow-y: auto;
+    padding: 8px 10px;
+    border: 1px solid #d9e1ec;
+    border-radius: 6px;
+    background: #fff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.academic-multi-select-options label,
+.academic-multi-select-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 8px 5px;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: #334155;
+    font-size: 12px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.academic-multi-select-option:hover,
+.academic-multi-select-option.selected {
+    background: #eef4ff;
+}
+
+.academic-multi-select-options input[type="checkbox"] {
+    width: 16px;
+    min-height: 16px;
+    height: 16px;
+    margin: 0;
+    accent-color: #315b9a;
+}
+
+.academic-multi-select-checkbox {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    border: 1px solid #aaa;
+    border-radius: 3px;
+}
+
+.academic-multi-select-option.selected .academic-multi-select-checkbox {
+    border-color: #2563eb;
+    background: #315b9a;
+    color: #fff;
+}
+
+.academic-multi-select-empty {
+    display: block;
+    padding: 12px;
+    color: #777;
+    font-size: 12px;
+}
+
+.academic-selected-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.academic-selected-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 7px;
+    border-radius: 20px;
+    background: #eef2ff;
+    color: #334155;
+    font-size: 11px;
+}
+
+.academic-selected-tag button {
+    display: inline-grid;
+    place-items: center;
+    min-height: 0;
+    padding: 0 2px;
+    border: 0;
+    background: transparent;
+    color: #475569;
+    cursor: pointer;
+}
+
+/* =========================================
+   ASSIGNMENT LIST
+========================================= */
+
+.assignment-draft-list {
+    display: grid;
+    gap: 8px;
+    padding: 0;
+    margin: 0 0 14px;
+    list-style: none;
+}
+
+.assignment-draft-list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 12px;
+    border: 1px solid #e5eaf1;
+    border-radius: 6px;
+}
+
+.assignment-draft-list li > div {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.assignment-draft-list li > button,
+.assignment-draft-list li > div button:not(.save-btn) {
+    display: inline-grid;
+    place-items: center;
+    border: 0;
+    background: transparent;
+    color: #9f1239;
+    cursor: pointer;
+}
+
+.assignment-draft-list li > div .save-btn {
+    padding: 6px 10px;
+    border: 1px solid #d9e1ec;
+    border-radius: 6px;
+    background: #fff;
+    color: #315b9a;
+    cursor: pointer;
+}
+
+.assignment-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 10px 0;
+}
+
+.assignment-filters label {
+    display: grid;
+    gap: 5px;
+    min-width: 180px;
+    color: #334155;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.assignment-filters select,
+.assignment-table-filters select {
+    min-height: 36px;
+    padding: 7px 10px;
+    border: 1px solid #d9e1ec;
+    border-radius: 6px;
+    background: #fff;
+    color: #465468;
+    font-size: 12px;
+}
+
+/* =========================================
+   SESSION FORM
+========================================= */
+
+.session-form {
+    grid-template-columns: minmax(200px, 1.6fr) repeat(2, minmax(150px, 1fr)) auto;
+    align-items: end;
+    width: 100%;
+    max-width: 100%;
+}
+
+.session-form > input,
+.session-form > button {
+    align-self: end;
+}
+
+.session-date-field {
+    display: grid;
+    gap: 6px;
+    min-width: 0;
+    color: #334155;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.session-date-field input {
+    width: 100%;
+}
+
+.session-current-field {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.session-form > button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+/* =========================================
+   SEARCH AND PAGINATION
+========================================= */
+
+.student-table-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 12px;
+}
+
+.student-table-heading h2 {
+    margin: 0;
+    color: var(--color-text);
+    font-size: 15px;
+}
+
+.student-table-heading p {
+    margin: 4px 0 0;
+    color: var(--color-muted);
+    font-size: 12px;
+}
+
+.student-search {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: min(340px, 100%);
+    min-height: 38px;
+    padding: 0 11px;
+    border: 1px solid #d9e1ec;
+    border-radius: 6px;
+    background: #fff;
+    color: #7d8ba0;
+}
+
+.student-search input {
+    width: 100%;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    color: var(--color-text);
+    font-size: 12px;
+}
+
+.student-status-filter {
+    min-height: 38px;
+    padding: 0 10px;
+    border: 1px solid #d9e1ec;
+    border-radius: 6px;
+    background: #fff;
+    color: #526174;
+    font-size: 12px;
+}
+
+.student-status-filter:focus,
+.student-search:focus-within {
+    border-color: var(--color-secondary);
+    box-shadow: 0 0 0 2px rgba(100, 127, 181, 0.13);
+    outline: 0;
+}
+
+.table-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-top: 14px;
+    color: var(--color-muted);
+    font-size: 12px;
+}
+
+.table-pagination > div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.table-pagination button,
+.academic-list-pages button {
+    display: inline-grid;
+    place-items: center;
+    min-width: 34px;
+    min-height: 34px;
+    padding: 0 10px;
+    border: 1px solid var(--color-border, #d9e1ec);
+    border-radius: 6px;
+    background: #fff;
+    color: #526174;
+    cursor: pointer;
+}
+
+.table-pagination button:hover:not(:disabled),
+.academic-list-pages button:hover:not(:disabled) {
+    background: #edf2fb;
+    color: var(--color-primary);
+}
+
+.table-pagination button:disabled,
+.academic-list-pages button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.academic-list-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 12px 0;
+    color: #64748b;
+    font-size: 12px;
+}
+
+.academic-list-controls > label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: min(320px, 100%);
+    padding: 0 10px;
+    border: 1px solid #d9e1ec;
+    border-radius: 6px;
+}
+
+.academic-list-controls input {
+    width: 100%;
+    min-width: 0;
+    padding: 9px 0;
+    border: 0;
+    outline: 0;
+    color: #334155;
+}
+
+.academic-list-pages {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* =========================================
+   ERP ELEMENTS
+========================================= */
+
+.erp-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 4px;
+    color: #667085;
+    font-size: 11px;
+}
+
+.erp-breadcrumb strong {
+    color: #475569;
+    font-weight: 600;
+}
+
+.erp-primary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 34px;
+    padding: 0 10px;
+    border: 1px solid #1d4ed8;
+    border-radius: 4px;
+    background: #2563eb;
+    color: #fff;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.erp-primary-button:hover {
+    background: #1d4ed8;
+}
+
+.assignment-table-filters {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    min-height: 48px;
+    padding: 8px 10px;
+    border-bottom: 1px solid #e1e5eb;
+}
+
+.assignment-table-filters h3 {
+    margin: 0;
+    color: #263445;
+    font-size: 14px;
+}
+
+.assignment-table-filters select {
+    min-width: 150px;
+}
+
+.erp-table-search {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    width: 240px;
+    min-width: 0;
+    height: 32px;
+    padding: 0 8px;
+    border: 1px solid #d9e1ec;
+    border-radius: 5px;
+    background: #fff;
+    color: #667085;
+}
+
+.erp-table-search input {
+    width: 100%;
+    min-width: 0;
+    height: 30px;
+    border: 0;
+    outline: 0;
+    font-size: 12px;
+}
+
+.school-admin-icon-credit {
+    margin: 8px 0 0;
+    font-size: 11px;
+    text-align: right;
+}
+
+.school-admin-icon-credit a {
+    color: #8a96a8;
+    text-decoration: none;
+}
+
+.school-admin-icon-credit a:hover {
+    color: #315b9a;
+    text-decoration: underline;
+}
+
+/* =========================================
+   EMPTY STATES
+========================================= */
+
+.admin-page .admin-empty-state,
+.admin-page .assigned-work-empty {
+    padding: 24px;
+    color: #64748b;
+    font-size: 12px;
+    text-align: center;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1000px) {
+    .admin-form,
+    .admin-form-wide,
+    .exam-form,
+    .admin-form-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .marks-selection-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .session-form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .session-form > button,
+    .session-form > input {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 700px) {
+    .admin-page-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .admin-form,
+    .admin-form-wide,
+    .exam-form,
+    .admin-form-grid,
+    .class-setup-form,
+    .marks-selection-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-form {
+        padding: 12px;
+    }
+
+    .admin-table-panel {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .admin-table-panel table,
+    .teacher-work-panel .admin-table-panel table,
+    .assigned-work-page .admin-table-panel table,
+    .marks-table-responsive table {
+        min-width: 600px;
+        width: 100%;
+    }
+
+    .admin-table-panel th,
+    .admin-table-panel td {
+        padding: 8px 10px;
+        font-size: 11px;
+    }
+
+    .marks-table-panel {
+        width: 100%;
+        overflow: hidden;
+    }
+
+    .marks-table-responsive {
+        overflow-x: auto;
+    }
+
+    .marks-table-heading,
+    .marks-table-actions {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .marks-save-button,
+    .marks-action-button {
+        width: 100%;
+    }
+
+    .marks-search-wrapper {
+        flex-wrap: wrap;
+    }
+
+    .marks-search-wrapper > button {
+        width: auto;
+    }
+
+    .marks-search-input,
+    .admin-page .marks-search-wrapper input.marks-search-input {
+        width: 100%;
+        max-width: none;
+        flex: 1 1 100%;
+    }
+
+    .student-table-heading {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .student-search,
+    .student-status-filter {
+        width: 100%;
+    }
+
+    .table-pagination {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .class-list-heading {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .class-list-heading input {
+        width: 100%;
+    }
+
+    .assignment-table-filters {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .assignment-table-filters select,
+    .erp-table-search {
+        width: 100%;
+    }
+
+    .assignment-draft-list li {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .report-card {
+        padding: 14px;
+    }
+
+    .report-card-student,
+    .report-card-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .report-card-table {
+        font-size: 11px;
+    }
+
+    .report-card-toolbar {
+        align-items: flex-start;
+    }
+
+    .exam-step-nav,
+    .exam-step-nav.two-steps {
+        grid-template-columns: 1fr;
+    }
+
+    .session-form {
+        grid-template-columns: 1fr;
+    }
+
+    .session-form > button,
+    .session-form > input {
+        grid-column: auto;
+    }
+
+    .academic-list-controls {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .academic-list-controls > label {
+        width: 100%;
+    }
+
+    .academic-list-pages {
+        flex-wrap: wrap;
+    }
+
+    .erp-primary-button {
+        width: 100%;
+    }
+}
+
+@media print {
+    .school-admin-sidebar,
+    .admin-page-heading.report-card-toolbar button,
+    .admin-form,
+    .admin-alert,
+    .admin-success {
+        display: none !important;
+    }
+
+    .report-card-page {
+        padding: 0;
+    }
+
+    .report-card {
+        max-width: none;
+        margin: 0;
+        border: 0;
+        box-shadow: none;
+    }
+
+    .report-card-table {
+        font-size: 12px;
+    }
+}
+.marks-search-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.marks-search-input,
+.admin-page .marks-search-wrapper input.marks-search-input {
+    align-items: stretch;
+        flex-direction: column;
+    width: 500px;
+    min-width: 200px;
+    max-width: 500px;
+    height: 32px;
+    min-height: 32px;
+    padding: 5px 10px;
+    font-size: 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 5px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.marks-search-input:focus {
+    border-color: #315b9a;
+    box-shadow: 0 0 0 2px rgba(49, 91, 154, 0.1);
+}
+
+.marks-search-clear {
+    height: 32px;
+    padding: 0 10px;
+    font-size: 12px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+/* =========================================
+   SCHOOL ADMIN - COMPACT ERP DESIGN
+   Reduced Grid, Padding, Margins & Whitespace
+========================================= */
+
+/* MAIN PAGE */
+.admin-page {
+    width: 100%;
+    max-width: 100%;
+    padding: 0 4px !important;
+    margin: 0 !important;
+}
+
+/* PAGE HEADINGS */
+.admin-page-heading {
+    gap: 8px !important;
+    margin-bottom: 10px !important;
+    align-items: center !important;
+}
+
+.admin-page-heading h1 {
+    margin-bottom: 2px !important;
+    font-size: 19px !important;
+}
+
+.admin-page-heading p {
+    margin-top: 3px !important;
+    font-size: 11px !important;
+    line-height: 1.35 !important;
+}
+
+/* ALERTS */
+.admin-alert,
+.admin-success,
+.success-message,
+.error-message {
+    padding: 7px 10px !important;
+    margin-bottom: 8px !important;
+    font-size: 11px !important;
+    border-radius: 4px !important;
+}
+
+/* =========================================
+   FORMS - SMALLER GRID
+========================================= */
+
+.admin-form,
+.admin-form-wide {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 9px 10px !important;
+    padding: 10px 12px !important;
+    margin-bottom: 9px !important;
+    border-radius: 5px !important;
+}
+
+.admin-form-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 9px !important;
+    margin-bottom: 10px !important;
+}
+
+.admin-form-grid .admin-form {
+    gap: 8px !important;
+    padding: 10px !important;
+}
+
+.admin-form h2,
+.admin-form h3 {
+    font-size: 14px !important;
+    margin-bottom: 2px !important;
+}
+
+.admin-form input,
+.admin-form select,
+.admin-form textarea,
+.exam-type-form input,
+.class-list-heading input,
+.session-date-field input {
+    min-height: 32px !important;
+    height: 32px;
+    padding: 5px 8px !important;
+    font-size: 11px !important;
+    border-radius: 4px !important;
+}
+
+.admin-form textarea {
+    height: 55px !important;
+    min-height: 55px !important;
+}
+
+.admin-form button {
+    min-height: 32px !important;
+    padding: 5px 10px !important;
+    font-size: 11px !important;
+}
+
+.admin-form-hint {
+    font-size: 11px !important;
+}
+
+/* =========================================
+   ALL TABLES - COMPACT
+========================================= */
+
+.admin-table-panel {
+    margin-bottom: 9px !important;
+    border-radius: 4px !important;
+}
+
+.admin-table-panel table,
+.exam-settings table {
+    width: 100% !important;
+    table-layout: fixed !important;
+    border-collapse: collapse !important;
+}
+
+.admin-table-panel th,
+.exam-settings th {
+    height: 30px !important;
+    padding: 5px 7px !important;
+    font-size: 10px !important;
+    line-height: 1.2 !important;
+    white-space: normal !important;
+}
+
+.admin-table-panel td,
+.exam-settings td {
+    height: 32px !important;
+    padding: 5px 7px !important;
+    font-size: 10px !important;
+    line-height: 1.3 !important;
+    overflow-wrap: anywhere;
+}
+
+.admin-table-panel input:not([type="checkbox"]),
+.admin-table-panel select {
+    min-width: 55px !important;
+    min-height: 26px !important;
+    height: 26px !important;
+    padding: 3px 5px !important;
+    font-size: 10px !important;
+}
+
+.admin-table-panel .empty-row,
+.admin-page .empty-row {
+    padding: 14px 8px !important;
+}
+
+/* =========================================
+   TABLE ACTIONS
+========================================= */
+
+.academic-row-actions,
+.class-creator-table-actions {
+    gap: 3px !important;
+}
+
+.save-btn,
+.icon-action,
+.restore-action {
+    min-width: 24px !important;
+    min-height: 24px !important;
+    padding: 3px 5px !important;
+    gap: 3px !important;
+    font-size: 10px !important;
+}
+
+.academic-row-actions svg,
+.class-creator-table-actions svg {
+    width: 12px !important;
+    height: 12px !important;
+}
+
+/* STATUS BADGES */
+.result-status,
+.class-status,
+.status-active,
+.status-inactive {
+    padding: 2px 6px !important;
+    font-size: 9px !important;
+}
+
+/* =========================================
+   MARKS ENTRY GRID
+========================================= */
+
+.marks-selection-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    padding: 10px !important;
+    margin-bottom: 9px !important;
+    border-radius: 5px !important;
+}
+
+.marks-selection-grid label {
+    gap: 4px !important;
+    font-size: 10px !important;
+}
+
+.marks-selection-grid select {
+    min-height: 31px !important;
+    height: 31px !important;
+    padding: 4px 7px !important;
+    font-size: 11px !important;
+}
+
+/* MARKS TABLE */
+.marks-table-panel {
+    margin-bottom: 9px !important;
+    border-radius: 4px !important;
+}
+
+.marks-table th,
+.marks-table td {
+    height: 31px !important;
+    padding: 4px 7px !important;
+    font-size: 10px !important;
+}
+
+.marks-table th {
+    font-size: 10px !important;
+}
+
+.marks-input {
+    width: 65px !important;
+    min-height: 25px !important;
+    padding: 3px 5px !important;
+    font-size: 10px !important;
+}
+
+.marks-status-select {
+    min-width: 75px !important;
+    min-height: 25px !important;
+    padding: 3px 5px !important;
+    font-size: 10px !important;
+}
+
+.marks-table-heading,
+.marks-table-actions {
+    padding: 8px 10px !important;
+}
+
+.marks-table-heading h2 {
+    font-size: 13px !important;
+}
+
+.marks-table-heading p {
+    margin-top: 2px !important;
+    font-size: 10px !important;
+}
+
+.marks-save-button,
+.marks-action-button {
+    min-height: 29px !important;
+    padding: 0 11px !important;
+    font-size: 11px !important;
+}
+
+/* =========================================
+   SEARCH FIELDS
+========================================= */
+
+.student-table-heading {
+    gap: 8px !important;
+    margin-bottom: 8px !important;
+}
+
+.student-table-heading h2 {
+    font-size: 13px !important;
+}
+
+.student-search {
+    width: min(260px, 100%) !important;
+    min-height: 31px !important;
+    padding: 0 8px !important;
+}
+
+.student-search input {
+    font-size: 11px !important;
+}
+
+.student-status-filter {
+    min-height: 31px !important;
+    font-size: 11px !important;
+}
+
+.marks-search-wrapper {
+    gap: 4px !important;
+}
+
+.marks-search-input,
+.admin-page .marks-search-wrapper input.marks-search-input {
+    width: 240px !important;
+    min-width: 150px !important;
+    max-width: 240px !important;
+    height: 29px !important;
+    min-height: 29px !important;
+    padding: 4px 8px !important;
+    font-size: 11px !important;
+}
+
+.marks-search-clear {
+    height: 29px !important;
+    padding: 0 8px !important;
+    font-size: 10px !important;
+}
+
+/* =========================================
+   PAGINATION
+========================================= */
+
+.table-pagination {
+    gap: 8px !important;
+    margin-top: 8px !important;
+    font-size: 10px !important;
+}
+
+.table-pagination button,
+.academic-list-pages button {
+    min-width: 27px !important;
+    min-height: 27px !important;
+    padding: 0 6px !important;
+    font-size: 10px !important;
+}
+
+.academic-list-controls {
+    gap: 8px !important;
+    margin: 8px 0 !important;
+    font-size: 10px !important;
+}
+
+.academic-list-controls > label {
+    width: min(260px, 100%) !important;
+}
+
+.academic-list-controls input {
+    padding: 6px 0 !important;
+    font-size: 11px !important;
+}
+
+/* =========================================
+   CLASS SETUP AND MULTI SELECT
+========================================= */
+
+.class-setup-form .class-mapper-group {
+    padding: 9px !important;
+}
+
+.class-mapper-group > p {
+    margin-bottom: 6px !important;
+    font-size: 11px !important;
+}
+
+.mapper-option-list {
+    max-height: 150px !important;
+    padding: 5px 7px !important;
+}
+
+.mapper-option-list label {
+    gap: 6px !important;
+    padding: 4px !important;
+    font-size: 11px !important;
+}
+
+.academic-multi-select {
+    gap: 4px !important;
+}
+
+.academic-multi-select-label {
+    font-size: 11px !important;
+}
+
+.academic-multi-select-trigger {
+    min-height: 32px !important;
+    height: 32px !important;
+    padding: 0 8px !important;
+    font-size: 11px !important;
+}
+
+.academic-multi-select-options {
+    max-height: 160px !important;
+    padding: 5px 7px !important;
+}
+
+.academic-multi-select-options label,
+.academic-multi-select-option {
+    padding: 5px 4px !important;
+    font-size: 11px !important;
+}
+
+/* =========================================
+   CLASS LIST AND ASSIGNMENT
+========================================= */
+
+.class-list-heading {
+    gap: 8px !important;
+    margin-bottom: 8px !important;
+}
+
+.class-list-heading h2 {
+    font-size: 14px !important;
+}
+
+.class-list-heading p {
+    margin-top: 2px !important;
+    font-size: 10px !important;
+}
+
+.class-list-heading input {
+    max-width: 230px !important;
+}
+
+.assignment-filters {
+    gap: 8px !important;
+    margin: 7px 0 !important;
+}
+
+.assignment-filters label {
+    gap: 3px !important;
+    min-width: 150px !important;
+    font-size: 10px !important;
+}
+
+.assignment-filters select,
+.assignment-table-filters select {
+    min-height: 30px !important;
+    padding: 4px 7px !important;
+    font-size: 11px !important;
+}
+
+.assignment-draft-list {
+    gap: 5px !important;
+    margin-bottom: 8px !important;
+}
+
+.assignment-draft-list li {
+    padding: 7px 9px !important;
+}
+
+/* =========================================
+   EXAMINATION
+========================================= */
+
+.exam-step-nav {
+    gap: 7px !important;
+    margin: 9px 0 !important;
+}
+
+.exam-step-button {
+    gap: 3px !important;
+    padding: 8px 10px !important;
+}
+
+.exam-step-button strong {
+    font-size: 11px !important;
+}
+
+.exam-step-button span {
+    font-size: 10px !important;
+}
+
+.exam-step-panel {
+    padding: 10px !important;
+}
+
+.exam-form {
+    gap: 9px !important;
+    margin-top: 9px !important;
+}
+
+.exam-field {
+    gap: 4px !important;
+    font-size: 11px !important;
+}
+
+.exam-settings {
+    padding: 9px !important;
+    margin: 7px 0 10px !important;
+}
+
+.exam-type-form {
+    gap: 7px !important;
+    margin-bottom: 8px !important;
+}
+
+/* =========================================
+   TEACHER MANAGEMENT
+========================================= */
+
+.teacher-assignment-section {
+    margin-top: 12px !important;
+}
+
+.teacher-assignment-section .admin-table-panel {
+    margin-top: 8px !important;
+}
+
+.teacher-section-tabs {
+    gap: 5px !important;
+    margin: 8px 0 !important;
+}
+
+.teacher-section-tab {
+    padding: 6px 10px !important;
+    font-size: 11px !important;
+}
+
+.teacher-work-panel .admin-table-panel th,
+.teacher-work-panel .admin-table-panel td,
+.assigned-work-page .admin-table-panel th,
+.assigned-work-page .admin-table-panel td {
+    padding: 5px 7px !important;
+    font-size: 10px !important;
+}
+
+.teacher-work-panel .admin-table-panel th,
+.assigned-work-page .admin-table-panel th {
+    height: 30px !important;
+}
+
+/* =========================================
+   REPORT CARD
+========================================= */
+
+.report-card {
+    margin: 9px auto !important;
+    padding: 16px !important;
+}
+
+.report-card-header {
+    padding-bottom: 9px !important;
+}
+
+.report-card-student {
+    gap: 8px !important;
+    padding: 9px !important;
+    margin: 10px 0 !important;
+}
+
+.report-card-summary {
+    gap: 7px !important;
+    margin-top: 10px !important;
+}
+
+.report-card-summary div {
+    gap: 3px !important;
+    padding: 8px !important;
+}
+
+/* =========================================
+   ERP FILTERS
+========================================= */
+
+.assignment-table-filters {
+    min-height: 37px !important;
+    padding: 5px 8px !important;
+    gap: 7px !important;
+}
+
+.assignment-table-filters h3 {
+    font-size: 12px !important;
+}
+
+.erp-table-search {
+    width: 200px !important;
+    height: 28px !important;
+    padding: 0 7px !important;
+}
+
+.erp-table-search input {
+    height: 26px !important;
+    font-size: 11px !important;
+}
+
+.erp-primary-button,
+.admin-page-heading .class-creator-add {
+    min-height: 30px !important;
+    height: 30px !important;
+    padding: 0 10px !important;
+    font-size: 11px !important;
+}
+
+/* =========================================
+   REDUCE GENERAL VERTICAL SPACING
+========================================= */
+
+.teacher-assignment-section > p,
+.teacher-work-panel > p,
+.assignment-form-help {
+    margin-bottom: 7px !important;
+    font-size: 11px !important;
+}
+
+.admin-page .admin-empty-state,
+.admin-page .assigned-work-empty {
+    padding: 15px !important;
+}
+
+.erp-breadcrumb {
+    margin-bottom: 2px !important;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1000px) {
+    .admin-form,
+    .admin-form-wide,
+    .exam-form,
+    .admin-form-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+
+    .marks-selection-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 700px) {
+    .admin-page {
+        padding: 0 2px !important;
+    }
+
+    .admin-form,
+    .admin-form-wide,
+    .exam-form,
+    .admin-form-grid,
+    .class-setup-form,
+    .marks-selection-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    .admin-form {
+        padding: 9px !important;
+    }
+
+    .admin-page-heading {
+        margin-bottom: 8px !important;
+    }
+
+    .admin-table-panel {
+        overflow-x: auto !important;
+    }
+
+    .admin-table-panel table,
+    .teacher-work-panel .admin-table-panel table,
+    .assigned-work-page .admin-table-panel table,
+    .marks-table-responsive table {
+        min-width: 600px !important;
+        table-layout: auto !important;
+    }
+
+    .admin-table-panel th,
+    .admin-table-panel td {
+        padding: 5px 7px !important;
+        font-size: 10px !important;
+    }
+
+    .marks-table th,
+    .marks-table td {
+        padding: 5px 7px !important;
+    }
+
+    .student-table-heading {
+        gap: 6px !important;
+    }
+
+    .student-search,
+    .student-status-filter {
+        width: 100% !important;
+    }
+
+    .marks-search-input,
+    .admin-page .marks-search-wrapper input.marks-search-input {
+        width: 100% !important;
+        max-width: 100% !important;
+        flex: 1 1 100% !important;
+    }
+
+    .marks-search-wrapper {
+        flex-wrap: wrap !important;
+    }
+
+    .marks-table-heading,
+    .marks-table-actions {
+        padding: 7px !important;
+    }
+
+    .report-card {
+        padding: 10px !important;
+    }
+
+    .report-card-student,
+    .report-card-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+
+    .exam-step-nav,
+    .exam-step-nav.two-steps {
+        grid-template-columns: 1fr !important;
+    }
+
+    .erp-table-search {
+        width: 100% !important;
+    }
+}
+
+/* =========================================
+   ACTION COLUMN ALIGNMENT - ALL TABLES
+========================================= */
+
+.admin-table-panel th:last-child,
+.admin-table-panel td:last-child,
+.teacher-work-panel .admin-table-panel th:last-child,
+.teacher-work-panel .admin-table-panel td:last-child,
+.assigned-work-page .admin-table-panel th:last-child,
+.assigned-work-page .admin-table-panel td:last-child {
+    width: 92px;
+    min-width: 92px;
+    padding-right: 8px;
+    padding-left: 8px;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.admin-table-panel .academic-row-actions,
+.admin-table-panel .class-creator-table-actions,
+.teacher-work-panel .admin-table-panel .academic-row-actions,
+.assigned-work-page .admin-table-panel .academic-row-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin: 0 auto;
+    gap: 5px;
+}
